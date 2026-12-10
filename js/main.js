@@ -100,4 +100,75 @@
       render();
     });
   }
+
+  /* Guestbook (Supabase REST API; the publishable key is meant to be public,
+     access is restricted by row level security: read and insert only) */
+  var SUPABASE_URL = 'https://nxdkouzxtfwbqridxsto.supabase.co';
+  var SUPABASE_KEY = 'sb_publishable_ZkRN3sdPrNckyt8EJsFxVg_UZC-HvDf';
+  var gbForm = document.getElementById('guestbook-form');
+  var gbList = document.getElementById('guestbook-list');
+  var gbStatus = document.getElementById('gb-status');
+
+  if (gbForm && gbList) {
+    var gbUrl = SUPABASE_URL + '/rest/v1/guestbook';
+    var gbHeaders = { apikey: SUPABASE_KEY, 'Content-Type': 'application/json' };
+
+    var renderEntries = function (entries) {
+      gbList.textContent = '';
+      if (!entries.length) {
+        var empty = document.createElement('li');
+        empty.textContent = 'Noch keine Einträge. Sei die erste Person!';
+        gbList.appendChild(empty);
+        return;
+      }
+      entries.forEach(function (e) {
+        var li = document.createElement('li');
+        li.className = 'gb-entry';
+        var meta = document.createElement('div');
+        meta.className = 'gb-meta';
+        var strong = document.createElement('strong');
+        strong.textContent = e.name;
+        var date = document.createElement('span');
+        date.textContent = ' · ' + new Date(e.created_at).toLocaleDateString('de-DE');
+        meta.appendChild(strong);
+        meta.appendChild(date);
+        var msg = document.createElement('p');
+        msg.textContent = e.message;
+        li.appendChild(meta);
+        li.appendChild(msg);
+        gbList.appendChild(li);
+      });
+    };
+
+    var loadEntries = function () {
+      return fetch(gbUrl + '?select=name,message,created_at&order=created_at.desc&limit=100', { headers: gbHeaders })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
+        .then(renderEntries)
+        .catch(function () { gbStatus.textContent = 'Einträge konnten nicht geladen werden.'; });
+    };
+
+    gbForm.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      var name = gbForm.elements.name.value.trim();
+      var message = gbForm.elements.message.value.trim();
+      if (!name || !message) { gbStatus.textContent = 'Bitte Name und Nachricht ausfüllen.'; return; }
+      var btn = gbForm.querySelector('button[type="submit"]');
+      btn.disabled = true;
+      gbStatus.textContent = 'Wird gesendet …';
+      fetch(gbUrl, {
+        method: 'POST',
+        headers: Object.assign({ Prefer: 'return=minimal' }, gbHeaders),
+        body: JSON.stringify({ name: name, message: message })
+      }).then(function (r) {
+        if (!r.ok) throw new Error(r.status);
+        gbForm.reset();
+        gbStatus.textContent = 'Danke für deinen Eintrag!';
+        return loadEntries();
+      }).catch(function () {
+        gbStatus.textContent = 'Eintrag konnte nicht gespeichert werden.';
+      }).then(function () { btn.disabled = false; });
+    });
+
+    loadEntries();
+  }
 })();

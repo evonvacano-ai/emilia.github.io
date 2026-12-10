@@ -217,6 +217,31 @@ section { padding: 4rem 0; }
 @media (min-width: 40rem) { .cards { grid-template-columns: repeat(2, 1fr); } }
 @media (min-width: 64rem) { .cards { grid-template-columns: repeat(3, 1fr); } }
 
+/* Guestbook */
+.guestbook-form { display: grid; gap: 0.5rem; max-width: 32rem; margin-bottom: 2rem; }
+.guestbook-form label { font-weight: 600; }
+.guestbook-form input,
+.guestbook-form textarea {
+  font: inherit;
+  color: var(--text);
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--muted);
+  border-radius: 6px;
+  background: var(--surface);
+}
+.guestbook-form .button { justify-self: start; margin-top: 0.5rem; border: 0; font: inherit; font-weight: 600; cursor: pointer; }
+.guestbook-form .button:disabled { opacity: 0.6; cursor: wait; }
+.gb-status { margin: 0; min-height: 1.6em; color: var(--muted); }
+.guestbook-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
+.gb-entry {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+}
+.gb-entry p { margin: 0.25rem 0 0; white-space: pre-wrap; overflow-wrap: anywhere; }
+.gb-meta { color: var(--muted); font-size: 0.9rem; }
+
 /* Contact */
 .contact-list { list-style: none; padding: 0; margin: 0; }
 .contact-list li { margin-bottom: 0.5rem; }

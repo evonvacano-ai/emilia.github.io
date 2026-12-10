@@ -24,6 +24,7 @@
           <li><a href="#home">Start</a></li>
           <li><a href="#about">Über mich</a></li>
           <li><a href="#projects">Projekte</a></li>
+          <li><a href="#guestbook">Gästebuch</a></li>
           <li><a href="#contact">Kontakt</a></li>
         </ul>
       </nav>
@@ -81,6 +82,23 @@
             <a href="#projects">Zum Projekt<span class="visually-hidden"> 4</span> &rarr;</a>
           </li>
         </ul>
+      </div>
+    </section>
+
+    <section id="guestbook" class="reveal" aria-labelledby="guestbook-title">
+      <div class="container">
+        <h2 id="guestbook-title">Gästebuch</h2>
+        <p>Schreib mir gern ein paar Worte. Alle Einträge sind für alle sichtbar.</p>
+        <form id="guestbook-form" class="guestbook-form">
+          <label for="gb-name">Name</label>
+          <input id="gb-name" name="name" type="text" maxlength="50" required autocomplete="name">
+          <label for="gb-message">Nachricht</label>
+          <textarea id="gb-message" name="message" maxlength="500" rows="4" required></textarea>
+          <button class="button" type="submit">Eintragen</button>
+          <p id="gb-status" class="gb-status" role="status"></p>
+        </form>
+        <ul id="guestbook-list" class="guestbook-list" aria-label="Einträge"></ul>
+        <noscript><p class="muted">Das Gästebuch braucht JavaScript.</p></noscript>
       </div>
     </section>
 

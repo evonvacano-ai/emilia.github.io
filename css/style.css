@@ -171,6 +171,25 @@ section { padding: 4rem 0; }
 }
 .button:hover { filter: brightness(0.9); }
 
+/* Like button */
+.like-button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-left: 0.75rem;
+  padding: 0.7rem 1.1rem;
+  font: inherit;
+  font-weight: 600;
+  color: var(--accent);
+  background: var(--surface);
+  border: 2px solid var(--accent);
+  border-radius: 6px;
+  cursor: pointer;
+}
+.like-button[hidden] { display: none; }
+.like-button:hover { background: var(--bg); }
+.like-button.is-liked { background: var(--accent); color: var(--accent-text); }
+
 /* About */
 .portrait {
   display: block;

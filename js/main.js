@@ -75,4 +75,29 @@
     }, { rootMargin: '-40% 0px -55% 0px' });
     sections.forEach(function (s) { navObserver.observe(s); });
   }
+
+  /* Like button: count is stored in this browser's localStorage */
+  var likeBtn = document.querySelector('.like-button');
+  if (likeBtn) {
+    var KEY = 'likeCount';
+    var countEl = likeBtn.querySelector('.like-count');
+    var read = function () {
+      try {
+        var n = parseInt(localStorage.getItem(KEY), 10);
+        return n > 0 ? n : 0;
+      } catch (e) { return 0; }
+    };
+    var count = read();
+    var render = function () {
+      countEl.textContent = String(count);
+      likeBtn.classList.toggle('is-liked', count > 0);
+    };
+    render();
+    likeBtn.hidden = false;
+    likeBtn.addEventListener('click', function () {
+      count += 1;
+      try { localStorage.setItem(KEY, String(count)); } catch (e) {}
+      render();
+    });
+  }
 })();
